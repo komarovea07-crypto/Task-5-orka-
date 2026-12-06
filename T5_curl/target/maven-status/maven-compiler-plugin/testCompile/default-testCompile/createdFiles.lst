@@ -1,0 +1,3 @@
+model\SubscriptionTest.class
+repository\SubscriptionRepositoryTest.class
+billing\BillingTest.class

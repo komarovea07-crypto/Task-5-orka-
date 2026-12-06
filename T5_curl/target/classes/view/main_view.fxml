@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.MainController" prefWidth="1180" prefHeight="780"
+            style="-fx-background-color: #111318;">
+    <top>
+        <VBox spacing="8" style="-fx-background-color: #191d25; -fx-padding: 22;">
+            <Label text="5ORKA • CONCERT ADMIN" style="-fx-text-fill: #f5f5f5; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Label text="Панель управления продажей билетов на концерт 5ORKA" style="-fx-text-fill: #aeb6c5; -fx-font-size: 13px;"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="14" style="-fx-padding: 18;">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Зарегистрированные покупатели" style="-fx-text-fill: #ffffff; -fx-font-size: 17px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Обновить таблицу" onAction="#handleRefresh"/>
+                <Button text="Провести оплату" onAction="#handlePayment" style="-fx-background-color: #d7a84b; -fx-text-fill: #171717; -fx-font-weight: bold;"/>
+            </HBox>
+            <TableView fx:id="subscriptionsTable" VBox.vgrow="ALWAYS" prefHeight="340">
+                <columns>
+                    <TableColumn fx:id="indexColumn" text="№" prefWidth="45"/>
+                    <TableColumn fx:id="paymentStatusColumn" text="Оплата" prefWidth="100"/>
+                    <TableColumn fx:id="emailColumn" text="Email" prefWidth="185"/>
+                    <TableColumn fx:id="phoneColumn" text="Телефон" prefWidth="115"/>
+                    <TableColumn fx:id="ownerColumn" text="Владелец / компания" prefWidth="165"/>
+                    <TableColumn fx:id="typeColumn" text="Тип" prefWidth="105"/>
+                    <TableColumn fx:id="planColumn" text="Тариф" prefWidth="95"/>
+                    <TableColumn fx:id="priceColumn" text="К оплате" prefWidth="105"/>
+                    <TableColumn fx:id="optionsColumn" text="Дополнительные опции" prefWidth="250"/>
+                </columns>
+                <placeholder><Label text="Пока нет зарегистрированных билетов"/></placeholder>
+            </TableView>
+            <TitledPane text="Регистрация нового билета на 5ORKA" expanded="true" collapsible="false">
+                <content>
+                    <GridPane hgap="12" vgap="10" style="-fx-padding: 14;">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="16"/><ColumnConstraints percentWidth="34"/>
+                            <ColumnConstraints percentWidth="16"/><ColumnConstraints percentWidth="34"/>
+                        </columnConstraints>
+                        <Label text="Email клиента" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="emailField" promptText="fan@example.com" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Телефон" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField fx:id="phoneField" promptText="+7 900 000-00-00" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                        <Label text="Имя / компания" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="ownerField" promptText="Имя покупателя или компании" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Базовая стоимость, ₽" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                        <TextField fx:id="priceField" promptText="Например, 2500" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                        <Label text="Тип подписки" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="typeCombo" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="Тариф" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                        <ComboBox fx:id="planCombo" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                        <Label text="Количество лицензий" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="licensesField" text="1" promptText="Только для корпоративного заказа" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        <Label text="Дополнительные опции" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <HBox spacing="14" GridPane.rowIndex="4" GridPane.columnIndex="1" GridPane.columnSpan="3">
+                            <CheckBox fx:id="ultraHdCheck" text="Meet &amp; Geet (+200 ₽)"/>
+                            <CheckBox fx:id="noAdsCheck" text="Парковка (+100 ₽)"/>
+                            <CheckBox fx:id="cloudCheck" text="Набор мерча (+150 ₽)"/>
+                        </HBox>
+                        <Button text="Зарегистрировать билет" onAction="#handleRegister" defaultButton="true"
+                                style="-fx-background-color: #d7a84b; -fx-text-fill: #171717; -fx-font-weight: bold;"
+                                GridPane.rowIndex="5" GridPane.columnIndex="3" GridPane.halignment="RIGHT"/>
+                    </GridPane>
+                </content>
+            </TitledPane>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox spacing="28" alignment="CENTER_LEFT" style="-fx-background-color: #191d25; -fx-padding: 16 22;">
+            <Label fx:id="totalCountLabel" text="Активных клиентов: 0" style="-fx-text-fill: #ffffff; -fx-font-weight: bold;"/>
+            <Label fx:id="revenueLabel" text="Прогнозируемая выручка: 0.00 ₽" style="-fx-text-fill: #d7a84b; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel" text="Ожидание" style="-fx-text-fill: #aeb6c5;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
